@@ -1,0 +1,3 @@
+*.blade.php linguist-language=PHP
+*.glyphs linguist-language=OpenStep-Property-List
+CHANGELOG.md export-ignore
