@@ -22,6 +22,7 @@ final class Tokenizer {
     }
 
     private void bump() {
+        skip();
         if (index >= input.length()) {
             current = new Token(TokenType.END, "");
             return;
@@ -33,6 +34,17 @@ final class Tokenizer {
         }
         index++;
         current = symbol(ch);
+    }
+
+    private void skip() {
+        while (index < input.length()) {
+            char ch = input.charAt(index);
+            if (ch == ' ' || ch == '\t') {
+                index++;
+            } else {
+                return;
+            }
+        }
     }
 
     private Token symbol(char ch) {
