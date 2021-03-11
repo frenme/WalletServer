@@ -1,0 +1,40 @@
+package calc;
+
+final class Parser {
+    private final Tokenizer tokenizer;
+
+    Parser(String input) {
+        this.tokenizer = new Tokenizer(input);
+    }
+
+    double parse() {
+        double value = expression();
+        if (tokenizer.peek().type != TokenType.END) {
+            throw new CalcException("bad syntax");
+        }
+        return value;
+    }
+
+    private double expression() {
+        double value = primary();
+        while (tokenizer.peek().type == TokenType.PLUS || tokenizer.peek().type == TokenType.MINUS) {
+            TokenType op = tokenizer.next().type;
+            double right = primary();
+            if (op == TokenType.PLUS) {
+                value = value + right;
+            } else {
+                value = value - right;
+            }
+        }
+        return value;
+    }
+
+    private double primary() {
+        Token token = tokenizer.peek();
+        if (token.type == TokenType.NUMBER) {
+            tokenizer.next();
+            return Double.parseDouble(token.text);
+        }
+        throw new CalcException("bad syntax");
+    }
+}
