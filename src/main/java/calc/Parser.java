@@ -16,14 +16,28 @@ final class Parser {
     }
 
     private double expression() {
-        double value = primary();
+        double value = term();
         while (tokenizer.peek().type == TokenType.PLUS || tokenizer.peek().type == TokenType.MINUS) {
             TokenType op = tokenizer.next().type;
-            double right = primary();
+            double right = term();
             if (op == TokenType.PLUS) {
                 value = value + right;
             } else {
                 value = value - right;
+            }
+        }
+        return value;
+    }
+
+    private double term() {
+        double value = primary();
+        while (tokenizer.peek().type == TokenType.STAR || tokenizer.peek().type == TokenType.SLASH) {
+            TokenType op = tokenizer.next().type;
+            double right = primary();
+            if (op == TokenType.STAR) {
+                value = value * right;
+            } else {
+                value = value / right;
             }
         }
         return value;
