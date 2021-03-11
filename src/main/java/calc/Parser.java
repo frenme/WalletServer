@@ -49,6 +49,15 @@ final class Parser {
             tokenizer.next();
             return Double.parseDouble(token.text);
         }
+        if (token.type == TokenType.LPAREN) {
+            tokenizer.next();
+            double value = expression();
+            if (tokenizer.peek().type != TokenType.RPAREN) {
+                throw new CalcException("bad syntax");
+            }
+            tokenizer.next();
+            return value;
+        }
         throw new CalcException("bad syntax");
     }
 }
