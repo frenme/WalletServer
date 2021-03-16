@@ -37,6 +37,9 @@ final class Parser {
             if (op == TokenType.STAR) {
                 value = value * right;
             } else {
+                if (right == 0.0) {
+                    throw new CalcException("division by zero");
+                }
                 value = value / right;
             }
         }
