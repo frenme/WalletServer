@@ -30,10 +30,10 @@ final class Parser {
     }
 
     private double term() {
-        double value = primary();
+        double value = unary();
         while (tokenizer.peek().type == TokenType.STAR || tokenizer.peek().type == TokenType.SLASH) {
             TokenType op = tokenizer.next().type;
-            double right = primary();
+            double right = unary();
             if (op == TokenType.STAR) {
                 value = value * right;
             } else {
@@ -41,6 +41,14 @@ final class Parser {
             }
         }
         return value;
+    }
+
+    private double unary() {
+        if (tokenizer.peek().type == TokenType.MINUS) {
+            tokenizer.next();
+            return -unary();
+        }
+        return primary();
     }
 
     private double primary() {
