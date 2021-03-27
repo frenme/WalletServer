@@ -4,6 +4,9 @@ final class Parser {
     private final Tokenizer tokenizer;
 
     Parser(String input) {
+        if (input == null || input.trim().isEmpty()) {
+            throw new CalcException("empty expression");
+        }
         this.tokenizer = new Tokenizer(input);
     }
 

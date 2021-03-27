@@ -36,5 +36,21 @@ public class ParserTest {
         } catch (CalcException ex) {
             assertEquals("division by zero", ex.getMessage());
         }
+        try {
+            eval("8 / (3 - 3)");
+            fail("expected division by zero");
+        } catch (CalcException ex) {
+            assertEquals("division by zero", ex.getMessage());
+        }
+    }
+
+    @Test
+    public void emptyInput() {
+        try {
+            eval("   ");
+            fail("expected empty expression");
+        } catch (CalcException ex) {
+            assertEquals("empty expression", ex.getMessage());
+        }
     }
 }
