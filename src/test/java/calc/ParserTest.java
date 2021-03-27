@@ -26,6 +26,23 @@ public class ParserTest {
     public void unaryMinus() {
         assertEquals(-3.0, eval("-5 + 2"), 0.0001);
         assertEquals(-6.0, eval("2 * -3"), 0.0001);
+        assertEquals(3.0, eval("- (2 + -5)"), 0.0001);
+    }
+
+    @Test
+    public void nestedBrackets() {
+        assertEquals(6.0, eval("((2 + 3) * 2) - 4"), 0.0001);
+        assertEquals(5.0, eval("3.5 + 1.5"), 0.0001);
+    }
+
+    @Test
+    public void missingBracket() {
+        try {
+            eval("(2 + 3");
+            fail("expected bad syntax");
+        } catch (CalcException ex) {
+            assertEquals("bad syntax", ex.getMessage());
+        }
     }
 
     @Test
@@ -36,21 +53,20 @@ public class ParserTest {
         } catch (CalcException ex) {
             assertEquals("division by zero", ex.getMessage());
         }
-        try {
-            eval("8 / (3 - 3)");
-            fail("expected division by zero");
-        } catch (CalcException ex) {
-            assertEquals("division by zero", ex.getMessage());
-        }
     }
 
     @Test
     public void emptyInput() {
         try {
-            eval("   ");
+            eval("");
             fail("expected empty expression");
         } catch (CalcException ex) {
             assertEquals("empty expression", ex.getMessage());
         }
+    }
+
+    @Test
+    public void formatWholeNumber() {
+        assertEquals("14", Main.format(new Parser("2+3*4").parse()));
     }
 }
