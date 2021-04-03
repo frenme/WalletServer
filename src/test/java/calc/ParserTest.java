@@ -46,6 +46,16 @@ public class ParserTest {
     }
 
     @Test
+    public void badToken() {
+        try {
+            eval("2 + a");
+            fail("expected bad token");
+        } catch (CalcException ex) {
+            assertEquals("bad token", ex.getMessage());
+        }
+    }
+
+    @Test
     public void divisionByZero() {
         try {
             eval("1 / 0");
@@ -58,7 +68,7 @@ public class ParserTest {
     @Test
     public void emptyInput() {
         try {
-            eval("");
+            eval("  ");
             fail("expected empty expression");
         } catch (CalcException ex) {
             assertEquals("empty expression", ex.getMessage());

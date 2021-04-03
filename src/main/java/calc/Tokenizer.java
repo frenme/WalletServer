@@ -66,7 +66,7 @@ final class Tokenizer {
         if (ch == ')') {
             return new Token(TokenType.RPAREN, ")");
         }
-        throw new CalcException("bad syntax");
+        throw new CalcException("bad token");
     }
 
     private void readNumber() {
